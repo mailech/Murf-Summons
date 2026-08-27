@@ -97,7 +97,9 @@ export function getStyles(appConfig: AppConfig) {
  */
 export function getSandboxTokenSource(appConfig: AppConfig) {
   return TokenSource.custom(async () => {
-    const url = new URL(process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT!, window.location.origin);
+    const endpoint = process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT;
+    if (!endpoint) throw new Error('NEXT_PUBLIC_CONN_DETAILS_ENDPOINT is not set');
+    const url = new URL(endpoint, window.location.origin);
     const sandboxId = appConfig.sandboxId ?? '';
     const roomConfig = appConfig.agentName
       ? {
