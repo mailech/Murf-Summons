@@ -39,7 +39,7 @@ export async function GET() {
   }
 
   const at = new AccessToken(API_KEY, API_SECRET, {
-    identity: `monitor-${Math.floor(Math.random() * 100000)}`,
+    identity: `monitor-${crypto.randomUUID().slice(0, 8)}`,
     name: 'monitor',
   });
   at.addGrant({
